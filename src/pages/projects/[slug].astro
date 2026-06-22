@@ -10,10 +10,10 @@ import { getProjects, shortName } from "../../lib/projects";
 export async function getStaticPaths() {
   const projects = await getProjects();
   return projects
-    // Shikhar and Dhruva have bespoke, brochure-rich pages at
-    // /projects/shikhar.astro and /projects/dhruva.astro. Skip them here so the
-    // static routes and this dynamic route don't collide.
-    .filter((entry) => !["shikhar", "dhruva"].includes(entry.id))
+    // Shikhar, Dhruva and Rudra have bespoke, brochure-rich pages at
+    // /projects/shikhar.astro, /projects/dhruva.astro and /projects/rudra.astro.
+    // Skip them here so the static routes and this dynamic route don't collide.
+    .filter((entry) => !["shikhar", "dhruva", "rudra"].includes(entry.id))
     .map((entry) => ({
       params: { slug: entry.id },
       props: { entry, projects },

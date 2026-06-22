@@ -3,11 +3,22 @@
   "status": "completed",
   "tagline": "Completed & delivered",
   "location": "Plot no. 166, Sector R2, Karanjade, Uran–Panvel Rd, Panvel, Vadghar, Maharashtra 410206",
+  "structure": "Residential + commercial",
+  "storeys": "G+4 storeys",
+  "flatsPerFloor": "1 × 1BHK + 4 × 1RK per upper floor",
+  "reraNo": "P52000026245",
   "soldOut": true,
   "societyFormed": true,
   "heroImage": "/images/projects/Rudra.jpg",
   "gallery": [
-    "/images/projects/Rudra.jpg"
+    "/images/projects/Rudra.jpg",
+    "/images/projects/rudra/plan-ground.jpg",
+    "/images/projects/rudra/plan-fourth.jpg",
+    "/images/projects/rudra/unit-1bhk-560.jpg",
+    "/images/projects/rudra/unit-1rk-450.jpg",
+    "/images/projects/rudra/unit-1rk-440.jpg",
+    "/images/projects/rudra/unit-1rk-425.jpg",
+    "/images/projects/rudra/unit-1rk-340.jpg"
   ],
   "order": 4
 }
