@@ -1,0 +1,97 @@
+---
+import BaseLayout from "../components/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import TestimonialCard from "../components/TestimonialCard.astro";
+import CTABand from "../components/CTABand.astro";
+import Reveal from "../components/Reveal.tsx";
+
+// Placeholder testimonials — generic roles only, no invented real names or faces.
+// Replace the quotes/roles with real, consented testimonials before launch.
+const testimonials = [
+  {
+    quote:
+      "Buying our first home felt daunting until we saw how transparent the whole process was — clear title, regular updates, and possession right on time.",
+    role: "Homeowner — Dhruva (placeholder)",
+  },
+  {
+    quote:
+      "The build quality stood out immediately. You can tell there's serious engineering behind it, not just a coat of paint.",
+    role: "Resident — Rudra (placeholder)",
+  },
+  {
+    quote:
+      "Society formation was handled smoothly and the team stayed in touch well after we moved in. That follow-through earned our trust.",
+    role: "Homeowner — Dhruva (placeholder)",
+  },
+  {
+    quote:
+      "We were investors first, but the location and clear documentation made it an easy decision. The whole community is now fully occupied.",
+    role: "Investor — Shaurya (placeholder)",
+  },
+];
+
+const trust = [
+  { value: "3", label: "Communities delivered & fully sold" },
+  { value: "2", label: "Societies formed and handed over" },
+  { value: "2016", label: "Trusted by homebuyers since" },
+];
+---
+
+<BaseLayout
+  title="Our Customers"
+  description="Nesting Tree's completed communities — Dhruva, Rudra and Shaurya — are fully sold with society formation done. A track record built on trust."
+>
+  <PageHeader
+    eyebrow="Our customers"
+    title="A track record families trust"
+    intro="Our completed projects are fully sold, with societies formed and handed over. The trust of our homeowners is the foundation we build every new home on."
+  />
+
+  <!-- Trust angle -->
+  <section class="container-page py-14 sm:py-16">
+    <Reveal client:visible>
+      <div class="grid gap-6 rounded-card bg-sand-100 p-8 ring-1 ring-stone-200 sm:grid-cols-3 sm:p-10">
+        {
+          trust.map((t) => (
+            <div class="text-center">
+              <div class="font-heading text-4xl font-semibold text-ink-900 sm:text-5xl">
+                {t.value}
+              </div>
+              <div class="mt-2 text-sm font-medium text-ink-600">{t.label}</div>
+            </div>
+          ))
+        }
+      </div>
+    </Reveal>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="container-page pb-16 sm:pb-20">
+    <Reveal client:visible>
+      <SectionHeading
+        eyebrow="In their words"
+        bird
+        title="What our homeowners say"
+        intro="The quotes below are clearly-labelled placeholders for this prototype — replace them with real, consented testimonials before launch."
+      />
+    </Reveal>
+
+    <Reveal client:visible delay={0.1}>
+      <ul class="mt-10 grid gap-6 sm:grid-cols-2">
+        {
+          testimonials.map((t) => (
+            <li>
+              <TestimonialCard quote={t.quote} role={t.role} />
+            </li>
+          ))
+        }
+      </ul>
+    </Reveal>
+  </section>
+
+  <CTABand
+    title="Become the next happy Nesting Tree homeowner"
+    text="Explore our ongoing projects and find a home built on the same trust."
+  />
+</BaseLayout>

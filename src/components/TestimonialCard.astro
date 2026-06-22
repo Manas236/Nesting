@@ -1,0 +1,36 @@
+---
+// Placeholder testimonial. No invented real names or stock faces — the card is
+// clearly labelled so it can't be mistaken for a real, attributed quote.
+interface Props {
+  quote: string;
+  /** Generic, obviously-placeholder role, e.g. "Homeowner — Dhruva". */
+  role: string;
+}
+const { quote, role } = Astro.props;
+---
+
+<figure
+  class="relative flex h-full flex-col gap-5 rounded-card bg-sand-100 p-6 shadow-soft ring-1 ring-stone-200"
+>
+  <span
+    class="absolute right-4 top-4 rounded-pill bg-cream-50 px-2.5 py-0.5 text-[0.65rem] font-semibold uppercase tracking-wide text-ink-600 ring-1 ring-stone-200"
+    >Placeholder</span
+  >
+  <svg class="h-8 w-8 text-ink-900/15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M9.5 7C6.5 7 5 9.5 5 12.5V17h5v-5H7.8c0-1.7.8-2.7 2.4-2.8L9.5 7zm9 0C15.5 7 14 9.5 14 12.5V17h5v-5h-2.2c0-1.7.8-2.7 2.4-2.8L18.5 7z" />
+  </svg>
+  <blockquote class="flex-1 text-base leading-relaxed text-ink-900">
+    {quote}
+  </blockquote>
+  <figcaption class="flex items-center gap-3 border-t border-stone-200 pt-4">
+    <span
+      class="flex h-10 w-10 items-center justify-center rounded-full bg-cream-50 text-ink-900 ring-1 ring-stone-200"
+    >
+      <!-- neutral home glyph (property-relevant, no nature motif) -->
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 11l9-7 9 7" /><path d="M5 10v10h14V10" /><path d="M10 20v-6h4v6" />
+      </svg>
+    </span>
+    <span class="text-sm font-semibold text-ink-900">{role}</span>
+  </figcaption>
+</figure>

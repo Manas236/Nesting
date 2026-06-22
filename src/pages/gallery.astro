@@ -1,0 +1,33 @@
+---
+import BaseLayout from "../components/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Gallery from "../components/Gallery.tsx";
+import CTABand from "../components/CTABand.astro";
+import { getProjects, shortName } from "../lib/projects";
+
+const projects = await getProjects();
+const images = projects.flatMap((e) =>
+  e.data.gallery.map((src, i) => ({
+    src,
+    alt: `${shortName(e.data.name)} — view ${i + 1}`,
+    project: shortName(e.data.name),
+  })),
+);
+---
+
+<BaseLayout
+  title="Gallery"
+  description="Photo gallery of Nesting Tree's residential projects across Karanjade, Panvel — filter by project and view full-size images."
+>
+  <PageHeader
+    eyebrow="Gallery"
+    title="A look at our homes"
+    intro="Browse images across every Nesting Tree project. Filter by project, and tap any image to view it larger."
+  />
+
+  <section class="container-page py-14 sm:py-16">
+    <Gallery client:visible images={images} />
+  </section>
+
+  <CTABand />
+</BaseLayout>

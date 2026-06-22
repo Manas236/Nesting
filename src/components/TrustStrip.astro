@@ -1,0 +1,63 @@
+---
+// Row of trust signals. Icons are inline so there are no extra requests.
+const items = [
+  {
+    label: "Clear-title properties",
+    note: "Transparent, dispute-free ownership",
+    // shield-check
+    path: "M12 3l7 3v5c0 4.4-3 8.3-7 9.5-4-1.2-7-5.1-7-9.5V6l7-3z M9 12l2 2 4-4",
+  },
+  {
+    label: "Timely possession",
+    note: "Delivered on schedule",
+    // clock
+    path: "M12 7v5l3 2 M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z",
+  },
+  {
+    label: "MahaRERA registered",
+    note: "Compliant, where applicable",
+    // badge
+    path: "M12 3l2.2 2.2 3.1-.4.4 3.1L20 12l-2.3 2.1.4 3.1-3.1.4L12 21l-2.1-2.3-3.1.4.4-3.1L4 12l2.2-2.1-.4-3.1 3.1.4L12 3z",
+  },
+  {
+    label: "Backed by K.D. Construction",
+    note: "Railway & infra engineering",
+    // building
+    path: "M4 21V6l8-3 8 3v15 M9 21v-5h6v5 M8 9h.01M12 9h.01M16 9h.01M8 13h.01M16 13h.01",
+  },
+];
+---
+
+<section aria-label="Why buyers trust Nesting Tree" class="border-y border-stone-200 bg-sand-100">
+  <div class="container-page py-8">
+    <ul class="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
+      {
+        items.map((item) => (
+          <li class="flex items-start gap-3">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-cream-50 text-ink-900 ring-1 ring-stone-200">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d={item.path} />
+              </svg>
+            </span>
+            <span class="flex flex-col">
+              <span class="text-sm font-semibold leading-tight text-ink-900">
+                {item.label}
+              </span>
+              <span class="text-xs text-ink-600">{item.note}</span>
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

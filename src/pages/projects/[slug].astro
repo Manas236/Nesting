@@ -1,0 +1,213 @@
+---
+import BaseLayout from "../../components/BaseLayout.astro";
+import StatusPill from "../../components/StatusPill.astro";
+import Gallery from "../../components/Gallery.tsx";
+import EnquiryForm from "../../components/EnquiryForm.tsx";
+import SectionHeading from "../../components/SectionHeading.astro";
+import Reveal from "../../components/Reveal.tsx";
+import { getProjects, shortName } from "../../lib/projects";
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry, projects },
+  }));
+}
+
+const { entry, projects } = Astro.props;
+const p = entry.data;
+const name = shortName(p.name);
+
+const facts = [
+  { label: "Status", value: p.tagline },
+  { label: "Structure", value: p.storeys },
+  { label: "Configuration", value: p.structure },
+  { label: "MahaRERA No.", value: p.reraNo },
+].filter((f) => Boolean(f.value));
+
+const galleryImages = p.gallery.map((src, i) => ({
+  src,
+  alt: `${p.name} — view ${i + 1}`,
+  project: name,
+}));
+
+const projectOptions = projects.map((e) => ({
+  value: e.id,
+  label: shortName(e.data.name),
+}));
+
+const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.location)}`;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Residence",
+  name: p.name,
+  url: new URL(`/projects/${entry.id}`, Astro.site).href,
+  ...(p.reraNo ? { identifier: { "@type": "PropertyValue", name: "MahaRERA", value: p.reraNo } } : {}),
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: p.location,
+    addressRegion: "Maharashtra",
+    addressCountry: "IN",
+  },
+};
+---
+
+<BaseLayout
+  title={p.name}
+  description={`${p.name} — ${p.tagline ? p.tagline + ". " : ""}${p.location}. A Nesting Tree residential project in Karanjade, Panvel.`}
+  ogImage={p.heroImage}
+>
+  <script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+
+  <!-- Hero -->
+  <section class="container-page pt-6 sm:pt-8">
+    <div class="relative overflow-hidden rounded-card shadow-soft">
+      <img
+        src={p.heroImage}
+        alt={`${p.name} — ${p.location}`}
+        class="absolute inset-0 h-full w-full object-cover"
+        fetchpriority="high"
+      />
+      <div
+        class="absolute inset-0 bg-gradient-to-t from-ink-900/95 via-ink-900/70 to-ink-900/20"
+        aria-hidden="true"
+      >
+      </div>
+      <div class="relative flex min-h-[22rem] flex-col justify-end p-6 text-cream-50 sm:min-h-[28rem] sm:p-12">
+        <nav aria-label="Breadcrumb" class="mb-4 text-sm text-cream-50/80">
+          <a href="/projects" class="transition-colors hover:text-cream-50">Projects</a>
+          <span aria-hidden="true"> / </span>
+          <span class="text-cream-50">{name}</span>
+        </nav>
+        <div class="flex flex-wrap items-center gap-3">
+          <StatusPill status={p.status} />
+          {
+            p.soldOut && (
+              <span class="rounded-pill bg-cream-50/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-cream-50 ring-1 ring-cream-50/30 backdrop-blur-sm">
+                All flats sold
+              </span>
+            )
+          }
+          {
+            p.societyFormed && (
+              <span class="rounded-pill bg-cream-50/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-cream-50 ring-1 ring-cream-50/30 backdrop-blur-sm">
+                Society formed
+              </span>
+            )
+          }
+        </div>
+        <h1 class="mt-4 font-heading text-4xl font-semibold sm:text-5xl [text-shadow:0_2px_16px_rgb(0_0_0/0.6)]">{p.name}</h1>
+        <p class="mt-3 flex items-start gap-2 text-cream-50/90">
+          <svg class="mt-1 h-4 w-4 shrink-0 text-brass-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z" />
+            <circle cx="12" cy="10" r="2.5" />
+          </svg>
+          <span>{p.location}</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key facts -->
+  <section class="container-page py-14 sm:py-16">
+    <div class="grid gap-12 lg:grid-cols-3">
+      <div class="lg:col-span-2">
+        <Reveal client:visible>
+          <SectionHeading eyebrow="Project details" bird title={`About ${name}`} />
+        </Reveal>
+        <dl class="mt-8 grid gap-px overflow-hidden rounded-card bg-ink-900/10 ring-1 ring-ink-900/5 sm:grid-cols-2">
+          {
+            facts.map((f) => (
+              <div class="bg-cream-50 p-5">
+                <dt class="text-xs font-semibold uppercase tracking-wide text-ink-600">
+                  {f.label}
+                </dt>
+                <dd class="mt-1.5 font-medium text-ink-900">{f.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+
+        <!-- Location / connectivity -->
+        <div class="mt-10 rounded-card bg-sand-100 p-6 ring-1 ring-stone-200 sm:p-8">
+          <h3 class="flex items-center gap-2 font-heading text-xl font-semibold text-ink-900">
+            <svg class="h-5 w-5 text-ink-900" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" />
+            </svg>
+            Location &amp; connectivity
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-ink-600">
+            {name} is located in Karanjade, Panvel — a fast-growing residential pocket
+            in the Navi Mumbai region with strong road connectivity across the
+            Mumbai–Pune corridor and the wider Panvel area.
+          </p>
+          <p class="mt-2 text-sm text-ink-600">{p.location}</p>
+          <a
+            href={mapsHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-pine-700 transition-colors hover:text-ink-900"
+          >
+            View on Google Maps
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M7 17 17 7M9 7h8v8" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick enquiry rail -->
+      <aside class="lg:col-span-1">
+        <div class="rounded-card bg-bark-800 p-6 text-cream-50 shadow-soft">
+          <h2 class="font-heading text-xl font-semibold">Interested in {name}?</h2>
+          <p class="mt-2 text-sm text-cream-50/85">
+            Send an enquiry and our team will share availability and details.
+          </p>
+          <a
+            href={`/contact?project=${entry.id}`}
+            class="mt-5 inline-flex w-full items-center justify-center rounded-pill bg-cream-50 px-5 py-3 text-sm font-semibold text-ink-900 transition-colors hover:bg-sand-100"
+          >
+            Enquire about {name}
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  {
+    galleryImages.length > 1 && (
+      <section class="bg-sand-100 py-14 sm:py-16">
+        <div class="container-page">
+          <Reveal client:visible>
+            <SectionHeading eyebrow="Gallery" bird title={`${name} in pictures`} />
+          </Reveal>
+          <div class="mt-10">
+            <Gallery client:visible images={galleryImages} showFilters={false} />
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Enquiry form -->
+  <section class="container-page py-16 sm:py-20">
+    <div class="mx-auto max-w-2xl">
+      <Reveal client:visible>
+        <SectionHeading
+          align="center"
+          class="mx-auto text-center"
+          eyebrow="Enquire"
+          bird
+          title={`Ask about ${name}`}
+          intro="Fill in your details and we'll get back to you."
+        />
+      </Reveal>
+      <div class="mt-10 rounded-card bg-cream-50 p-6 shadow-soft ring-1 ring-ink-900/5 sm:p-8">
+        <EnquiryForm client:visible projects={projectOptions} defaultProject={entry.id} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

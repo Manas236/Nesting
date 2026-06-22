@@ -1,17 +1,206 @@
 ---
+import BaseLayout from "../components/BaseLayout.astro";
+import Hero from "../components/Hero.tsx";
+import TrustStrip from "../components/TrustStrip.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import StatCounter from "../components/StatCounter.tsx";
+import ProjectCard from "../components/ProjectCard.astro";
+import TestimonialCard from "../components/TestimonialCard.astro";
+import CTABand from "../components/CTABand.astro";
+import Button from "../components/Button.astro";
+import Reveal from "../components/Reveal.tsx";
+import { getProjects } from "../lib/projects";
+import { SITE, CONTACT } from "../lib/site";
 
+const projects = await getProjects();
+const featured = projects.slice(0, 3);
+
+const stats = [
+  { value: 2016, label: "Building homes since", display: "2016" },
+  { value: 5, label: "Residential projects" },
+  { value: 3, label: "Delivered & handed over" },
+  { value: 2, label: "Currently under construction" },
+];
+
+const usps = [
+  {
+    title: "Clear-title properties",
+    text: "Every home is built on clear, dispute-free title — ownership you can trust.",
+    path: "M12 3l7 3v5c0 4.4-3 8.3-7 9.5-4-1.2-7-5.1-7-9.5V6l7-3z M9 12l2 2 4-4",
+  },
+  {
+    title: "Timely possession",
+    text: "K.D. Construction's project-management discipline keeps delivery on schedule.",
+    path: "M12 7v5l3 2 M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z",
+  },
+  {
+    title: "Superior construction quality",
+    text: "Engineering rigour from a parent firm built on railways and large-scale infra.",
+    path: "M3 21h18 M5 21V9l7-5 7 5v12 M10 21v-5h4v5",
+  },
+  {
+    title: "Transparent practices",
+    text: "Honest pricing and clear documentation at every step of your purchase.",
+    path: "M4 6h16M4 12h16M4 18h10 M19 16l2 2-2 2",
+  },
+  {
+    title: "Sustainable communities",
+    text: "Thoughtfully planned developments designed for long-term, comfortable living.",
+    path: "M12 22c5-3 8-7 8-12a8 8 0 1 0-16 0c0 5 3 9 8 12z M12 8v8 M9 11l3-3 3 3",
+  },
+  {
+    title: "Housing for All",
+    text: "Affordable, mid-segment and premium homes — value for every kind of buyer.",
+    path: "M3 11l9-7 9 7 M5 10v10h14V10 M10 20v-6h4v6",
+  },
+];
+
+const description = SITE.description;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "RealEstateAgent",
+  name: SITE.name,
+  description: SITE.description,
+  url: Astro.site?.href,
+  foundingDate: "2016",
+  parentOrganization: { "@type": "Organization", name: CONTACT.parent },
+  areaServed: "Panvel, Navi Mumbai, Maharashtra",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "1313, Real Tech Park, Sector 30 A",
+    addressLocality: "Vashi, Navi Mumbai",
+    addressRegion: "Maharashtra",
+    addressCountry: "IN",
+  },
+  telephone: CONTACT.phoneDisplay,
+};
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title={`${SITE.name} — Premium homes in Panvel & Navi Mumbai`} description={description}>
+  <script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+
+  <Hero
+    client:load
+    eyebrow={`Since ${SITE.founded} · ${SITE.region}`}
+    title="Built on trust,"
+    highlight="crafted for living."
+    subtitle="Nesting Tree builds clear-title, quality homes across Panvel and Navi Mumbai — backed by the engineering strength of K.D. Construction."
+    imageSrc="/images/projects/ShikharElevationFinal.jpeg"
+    imageAlt="A sunlit Nesting Tree residential development in Karanjade, Panvel"
+  />
+
+  <TrustStrip />
+
+  <!-- Who we are + stats -->
+  <section class="container-page py-16 sm:py-20">
+    <div class="grid items-center gap-12 lg:grid-cols-2">
+      <Reveal client:visible>
+        <SectionHeading
+          eyebrow="Who we are"
+          bird
+          title="A developer Navi Mumbai families trust"
+          intro="Founded in 2016, Nesting Tree has grown into one of the most trusted residential developers in Panvel and the Navi Mumbai region. Backed by the engineering excellence of K.D. Construction, we combine technical expertise with a genuinely customer-centric approach."
+        >
+          <div class="mt-2">
+            <Button href="/about" variant="outline">Read our story</Button>
+          </div>
+        </SectionHeading>
+      </Reveal>
+
+      <div class="rounded-card bg-sand-100 p-8 shadow-soft sm:p-10">
+        <StatCounter client:visible stats={stats} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Nesting Tree -->
+  <section class="bg-sand-100 py-16 sm:py-20">
+    <div class="container-page">
+      <Reveal client:visible>
+        <SectionHeading
+          eyebrow="Why Nesting Tree"
+          bird
+          align="center"
+          class="mx-auto text-center"
+          title="Built on the things that matter most"
+          intro="The promises behind every Nesting Tree home."
+        />
+      </Reveal>
+
+      <Reveal client:visible delay={0.1}>
+        <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {
+            usps.map((u) => (
+              <li class="flex flex-col gap-3 rounded-card bg-cream-50 p-6 shadow-soft ring-1 ring-ink-900/5">
+                <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-cream-50 text-ink-900 ring-1 ring-stone-200">
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d={u.path} />
+                  </svg>
+                </span>
+                <h3 class="font-heading text-lg font-semibold text-ink-900">{u.title}</h3>
+                <p class="text-sm leading-relaxed text-ink-600">{u.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </Reveal>
+    </div>
+  </section>
+
+  <!-- Featured projects -->
+  <section class="container-page py-16 sm:py-20">
+    <Reveal client:visible>
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <SectionHeading
+          eyebrow="Featured projects"
+          bird
+          title="Homes taking shape in Karanjade"
+        />
+        <Button href="/projects" variant="outline">View all projects</Button>
+      </div>
+    </Reveal>
+
+    <Reveal client:visible delay={0.1}>
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {featured.map((entry) => <ProjectCard entry={entry} />)}
+      </div>
+    </Reveal>
+  </section>
+
+  <!-- Customer quote -->
+  <section class="border-t border-stone-200 py-16 sm:py-20">
+    <div class="container-page grid items-center gap-10 lg:grid-cols-12">
+      <Reveal client:visible className="lg:col-span-5">
+        <SectionHeading
+          eyebrow="Our customers"
+          bird
+          title="Sold out, settled in, societies formed"
+          intro="Our completed projects — Dhruva, Rudra and Shaurya — are fully sold, with society formation done. That track record is the trust we carry into every new home."
+        >
+          <div class="mt-2">
+            <Button href="/customers" variant="outline">Read customer stories</Button>
+          </div>
+        </SectionHeading>
+      </Reveal>
+
+      <Reveal client:visible delay={0.1} className="lg:col-span-7">
+        <TestimonialCard
+          quote="Buying our first home felt daunting until we saw how transparent the whole process was — clear title, regular updates, and possession right on time."
+          role="Homeowner — Dhruva (placeholder)"
+        />
+      </Reveal>
+    </div>
+  </section>
+
+  <CTABand />
+</BaseLayout>

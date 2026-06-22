@@ -1,0 +1,17 @@
+{
+  "name": "Nesting Tree – Shikhar",
+  "status": "ongoing",
+  "tagline": "Building ready — internal work in full swing",
+  "location": "Sector R2, Plot no. 73, Karanjade, Panvel, Vadghar, Maharashtra 410206",
+  "structure": "4 to 6 flats per floor",
+  "storeys": "G+10 storey",
+  "flatsPerFloor": "4–6 flats per floor",
+  "reraNo": "PM1270002502760",
+  "soldOut": false,
+  "societyFormed": false,
+  "heroImage": "/images/projects/ShikharElevationFinal.jpeg",
+  "gallery": [
+    "/images/projects/ShikharElevationFinal.jpeg"
+  ],
+  "order": 2
+}

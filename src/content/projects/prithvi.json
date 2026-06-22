@@ -1,0 +1,16 @@
+{
+  "name": "Nesting Tree – Prithvi",
+  "status": "ongoing",
+  "tagline": "Work in full swing",
+  "location": "Plot no. 277, Sector 1, Karanjade, Panvel, Adai, Vadghar, Maharashtra 410206",
+  "structure": "4 flats per floor up to the 6th storey; 3 flats on the 7th floor",
+  "storeys": "G+7 storey",
+  "flatsPerFloor": "3–4 flats per floor",
+  "soldOut": false,
+  "societyFormed": false,
+  "heroImage": "/images/projects/Prithvi-Elevation.jpg",
+  "gallery": [
+    "/images/projects/Prithvi-Elevation.jpg"
+  ],
+  "order": 1
+}

@@ -1,0 +1,63 @@
+---
+import Logo from "./Logo.astro";
+import MobileNav from "./MobileNav.tsx";
+import { NAV_LINKS, isActive } from "../lib/site";
+
+const current = Astro.url.pathname;
+---
+
+<header
+  class="sticky top-0 z-40 border-b border-ink-900/5 bg-cream-50/85 backdrop-blur-md"
+>
+  <div class="container-page flex h-16 items-center justify-between gap-4 md:h-20">
+    <a href="/" class="rounded-lg" aria-label="Nesting Tree — home">
+      <Logo />
+    </a>
+
+    <nav aria-label="Primary" class="hidden items-center gap-1 md:flex">
+      {
+        NAV_LINKS.map((link) => {
+          const active = isActive(current, link.href);
+          return (
+            <a
+              href={link.href}
+              aria-current={active ? "page" : undefined}
+              class:list={[
+                "relative rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                active ? "text-ink-900" : "text-ink-600 hover:text-ink-900",
+              ]}
+            >
+              {link.label}
+              <span
+                class:list={[
+                  "absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-lime-500 transition-transform duration-200",
+                  active ? "scale-x-100" : "scale-x-0",
+                ]}
+                aria-hidden="true"
+              />
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a
+        href="/contact"
+        class="hidden rounded-pill bg-bark-800 px-5 py-2.5 text-sm font-semibold text-cream-50 shadow-soft transition-colors hover:bg-bark-900 md:inline-flex"
+      >
+        Enquire
+      </a>
+      <MobileNav client:load links={NAV_LINKS} currentPath={current} />
+    </div>
+  </div>
+</header>
+
+<style>
+  @reference "tailwindcss";
+
+  /* The desktop underline grows from the centre on hover for non-active links. */
+  nav a:hover > span {
+    @apply scale-x-100;
+  }
+</style>

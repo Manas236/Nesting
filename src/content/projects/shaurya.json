@@ -1,0 +1,14 @@
+{
+  "name": "Nesting Tree – Shaurya",
+  "status": "completed",
+  "tagline": "G+4 completed — all flats sold",
+  "location": "Sector R3, Plot no. 104, Karanjade, Panvel, Vadghar, Maharashtra 410206",
+  "structure": "2 flats per floor",
+  "storeys": "G+4 storey",
+  "flatsPerFloor": "2 flats per floor",
+  "soldOut": true,
+  "societyFormed": false,
+  "heroImage": "/images/projects/shaurya/hero.svg",
+  "gallery": [],
+  "order": 5
+}

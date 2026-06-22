@@ -1,0 +1,13 @@
+{
+  "name": "Nesting Tree – Dhruva",
+  "status": "completed",
+  "tagline": "Completed & delivered",
+  "location": "Sector R3, Plot no. 104, Karanjade, Panvel, Vadghar, Maharashtra 410206",
+  "soldOut": true,
+  "societyFormed": true,
+  "heroImage": "/images/projects/Dhruva-Elevation_image.jpg",
+  "gallery": [
+    "/images/projects/Dhruva-Elevation_image.jpg"
+  ],
+  "order": 3
+}

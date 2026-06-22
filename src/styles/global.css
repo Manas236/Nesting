@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Nesting Tree — design tokens (Tailwind v4 CSS-first config)
+   Premium Navi Mumbai residential developer: warm neutrals,
+   espresso ink, bark brown. Green is a restrained accent; lime
+   is a hairline spark only. No tailwind.config.js by design.
+   ============================================================ */
+@theme {
+  /* ---- BASE / NEUTRALS — warm, premium ---- */
+  --color-cream-50:  #faf6ee;   /* page background */
+  --color-sand-100:  #f0e8d8;   /* warm sand — cards, alternate sections, stat bands */
+  --color-stone-200: #e4dac6;   /* deeper sand — borders, subtle fills */
+  --color-ink-900:   #211d17;   /* espresso — headings + body */
+  --color-ink-600:   #5b5446;   /* muted text, eyebrows */
+
+  /* ---- DARK SURFACE — bark brown (footer, dark CTA/feature sections) ---- */
+  --color-bark-900:  #2c2117;
+  --color-bark-800:  #3a2c1e;
+
+  /* ---- GREEN — deep, restrained (NOT lime): primary buttons / small accents ---- */
+  --color-pine-700:  #2f4a2b;   /* primary button bg, dark green accents */
+  --color-pine-600:  #3c5d36;   /* hover */
+
+  /* ---- SPARK — lime, hairline accent ONLY (active nav underline, tiny detail) ---- */
+  --color-lime-500:  #9ec93f;
+
+  /* ---- METAL — optional warm accent for fine dividers / premium detail ---- */
+  --color-brass-500: #a98742;
+
+  /* ---- TYPE ---- */
+  --font-heading: "Fraunces Variable", Georgia, serif;
+  --font-body:    "Manrope Variable", system-ui, sans-serif;
+
+  /* ---- RADII / SHADOW ---- */
+  --radius-card: 1rem;
+  --radius-pill: 999px;
+  --shadow-soft: 0 1px 2px rgb(33 29 23 / 0.05), 0 16px 36px -16px rgb(33 29 23 / 0.18);
+}
+
+/* ============================================================
+   Base element styles
+   ============================================================ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--color-cream-50);
+    color: var(--color-ink-900);
+    font-family: var(--font-body);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--color-ink-900);
+  }
+
+  /* Visible, on-brand focus ring for keyboard users across the site. */
+  :focus-visible {
+    outline: 2px solid var(--color-pine-700);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Honour reduced-motion globally for any CSS transition/animation. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+/* ============================================================
+   Reusable composite utilities
+   ============================================================ */
+@layer components {
+  /* Page gutter + max width used by every section's inner wrapper. */
+  .container-page {
+    width: 100%;
+    max-width: 80rem; /* 1280px */
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+
+  /* Skip-to-content link, visually hidden until focused. */
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -3rem;
+    z-index: 100;
+    background: var(--color-pine-700);
+    color: var(--color-cream-50);
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-pill);
+    transition: top 0.2s ease;
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+}

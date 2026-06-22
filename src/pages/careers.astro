@@ -1,0 +1,94 @@
+---
+import BaseLayout from "../components/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import Reveal from "../components/Reveal.tsx";
+import { CONTACT } from "../lib/site";
+
+const reasons = [
+  {
+    title: "A culture of innovation",
+    text: "Space to explore new ideas and take on diverse challenges across our projects.",
+    path: "M9 18h6 M10 22h4 M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V18h6v-1.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z",
+  },
+  {
+    title: "Learning & growth",
+    text: "Expand your professional horizons with real responsibility and mentorship.",
+    path: "M22 10 12 5 2 10l10 5 10-5z M6 12v5c0 1 2.7 2.5 6 2.5s6-1.5 6-2.5v-5",
+  },
+  {
+    title: "Build things that last",
+    text: "Turn ideas into homes and communities that families live in for generations.",
+    path: "M3 21h18 M5 21V8l7-5 7 5v13 M9 21v-6h6v6",
+  },
+];
+---
+
+<BaseLayout
+  title="Careers"
+  description="Join Nesting Tree. We foster a culture of innovation, learning and growth. Apply at hr@kdconstructions.net."
+>
+  <PageHeader
+    eyebrow="Careers"
+    title="Grow, excel, and build a rewarding career"
+    intro="If you're driven by curiosity and eager to push boundaries, Nesting Tree is the ideal environment to turn innovative ideas into reality."
+  />
+
+  <!-- Culture -->
+  <section class="container-page py-16 sm:py-20">
+    <div class="mx-auto max-w-3xl">
+      <Reveal client:visible>
+        <SectionHeading eyebrow="Our culture" bird title="Why join Nesting Tree" />
+        <p class="mt-6 text-base leading-relaxed text-ink-600">
+          We foster a culture of innovation, learning, and growth by providing
+          opportunities to explore new ideas, take on diverse challenges, and expand your
+          professional horizons. If you are driven by curiosity, eager to push boundaries,
+          and passionate about turning innovative ideas into reality, Nesting Tree offers
+          the ideal environment to grow, excel, and build a rewarding career.
+        </p>
+      </Reveal>
+    </div>
+
+    <Reveal client:visible delay={0.1}>
+      <ul class="mt-12 grid gap-5 sm:grid-cols-3">
+        {
+          reasons.map((r) => (
+            <li class="flex flex-col gap-3 rounded-card bg-sand-100 p-6">
+              <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-cream-50 text-ink-900 ring-1 ring-stone-200">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d={r.path} />
+                </svg>
+              </span>
+              <h3 class="font-heading text-lg font-semibold text-ink-900">{r.title}</h3>
+              <p class="text-sm leading-relaxed text-ink-600">{r.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </Reveal>
+  </section>
+
+  <!-- Apply CTA -->
+  <section class="container-page pb-20">
+    <Reveal client:visible>
+      <div class="relative overflow-hidden rounded-card bg-bark-800 px-6 py-12 text-center text-cream-50 shadow-soft sm:px-12 sm:py-16">
+        <div class="pointer-events-none absolute -right-10 -top-10 h-48 w-48 rounded-full bg-brass-500/15 blur-2xl" aria-hidden="true"></div>
+        <div class="relative mx-auto max-w-xl">
+          <h2 class="font-heading text-3xl font-semibold sm:text-4xl">Ready to apply?</h2>
+          <p class="mt-4 text-cream-50/85">
+            Send your CV and a short note about yourself. We'd love to hear from you.
+          </p>
+          <a
+            href={`mailto:${CONTACT.careersEmail}?subject=Career%20enquiry%20%E2%80%94%20Nesting%20Tree`}
+            class="mt-7 inline-flex items-center justify-center gap-2 rounded-pill bg-cream-50 px-6 py-3 text-sm font-semibold text-ink-900 transition-colors hover:bg-sand-100"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" />
+            </svg>
+            {CONTACT.careersEmail}
+          </a>
+        </div>
+      </div>
+    </Reveal>
+  </section>
+</BaseLayout>

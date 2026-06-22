@@ -1,0 +1,50 @@
+---
+// Standard section header: a tracked eyebrow (optionally preceded by a short
+// hairline lime spark — the only place lime appears in body content), a
+// Fraunces display heading, and an optional intro. Extra content can be
+// slotted below the intro.
+interface Props {
+  eyebrow?: string;
+  title: string;
+  intro?: string;
+  align?: "left" | "center";
+  // Show the small lime rule before the eyebrow. (Kept for call-site
+  // compatibility; no creature/leaf motif is rendered anywhere in the UI.)
+  bird?: boolean;
+  as?: "h2" | "h3";
+  class?: string;
+}
+const {
+  eyebrow,
+  title,
+  intro,
+  align = "left",
+  bird = false,
+  as: Tag = "h2",
+  class: className = "",
+} = Astro.props;
+
+const alignClasses =
+  align === "center" ? "text-center items-center mx-auto" : "text-left items-start";
+---
+
+<div class:list={["flex flex-col gap-3 max-w-2xl", alignClasses, className]}>
+  {
+    eyebrow && (
+      <p
+        class:list={[
+          "flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-ink-600",
+          align === "center" && "justify-center",
+        ]}
+      >
+        {bird && <span class="h-px w-6 bg-lime-500" aria-hidden="true" />}
+        <span>{eyebrow}</span>
+      </p>
+    )
+  }
+  <Tag class="font-heading text-3xl font-semibold leading-tight text-ink-900 sm:text-4xl">
+    {title}
+  </Tag>
+  {intro && <p class="text-base leading-relaxed text-ink-600 sm:text-lg">{intro}</p>}
+  <slot />
+</div>

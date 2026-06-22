@@ -1,0 +1,36 @@
+---
+// Shared CTA. Renders an <a> when `href` is set, otherwise a <button>.
+// Variants map to the brand: primary = leaf with lime hover (the house style),
+// outline for secondary actions, white for use over photography.
+interface Props {
+  href?: string;
+  variant?: "primary" | "outline" | "white";
+  type?: "button" | "submit";
+  class?: string;
+  [key: string]: unknown;
+}
+const {
+  href,
+  variant = "primary",
+  type = "button",
+  class: className = "",
+  ...rest
+} = Astro.props;
+
+const base =
+  "inline-flex items-center justify-center gap-2 rounded-pill px-6 py-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2";
+
+const variants = {
+  primary: "bg-pine-700 text-cream-50 shadow-soft hover:bg-pine-600",
+  outline:
+    "ring-1 ring-inset ring-ink-900/25 text-ink-900 hover:bg-sand-100 hover:ring-ink-900/40",
+  white: "bg-cream-50 text-ink-900 shadow-soft hover:bg-sand-100",
+} as const;
+
+const cls = [base, variants[variant], className].join(" ");
+const Tag = href ? "a" : "button";
+---
+
+<Tag class={cls} href={href} type={href ? undefined : type} {...rest}>
+  <slot />
+</Tag>

@@ -1,0 +1,145 @@
+---
+import BaseLayout from "../components/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import CTABand from "../components/CTABand.astro";
+import Reveal from "../components/Reveal.tsx";
+
+const story = [
+  "Founded in 2016, Nesting Tree has emerged as one of the most trusted and rapidly growing real estate developers in Panvel and the Navi Mumbai region, with a strong portfolio of residential projects. Backed by the engineering excellence of K.D. Construction — a renowned multi-disciplinary infrastructure company specialising in railway and large-scale infrastructure projects — Nesting Tree combines technical expertise with a customer-centric approach to deliver high-quality residential developments.",
+  "Leveraging the construction and project-management capabilities of its parent company, Nesting Tree is committed to timely project delivery, superior construction quality, and transparent business practices. In less than a decade, the company has expanded its footprint across multiple residential developments, completing and handing over landmark projects such as Dhruva, Rudra, and Shaurya in the prime locality of Karanjade, Panvel.",
+  "The company's focus on clear-title properties, sustainable development, quality construction, and customer satisfaction has earned the trust of homebuyers and strengthened its position in a competitive market. Each project is designed to provide modern living spaces, excellent connectivity, and long-term value for residents and investors alike.",
+];
+
+const founderEducation = [
+  "University of Mumbai — Bachelor of Engineering (B.E.), Civil Engineering (2009–2013)",
+  "The George Washington University, School of Business — M.B.A., Finance (2014–2016), Washington, D.C., United States",
+  "EDF Climate Corps Fellow, Brooklyn, New York",
+];
+---
+
+<BaseLayout
+  title="About"
+  description="Founded in 2016 and backed by K.D. Construction, Nesting Tree is a trusted residential developer in Panvel & Navi Mumbai. Read our story, vision, mission and founder."
+>
+  <PageHeader
+    eyebrow="About us"
+    title="Engineered to last, built for families"
+    intro="A trusted residential developer in Panvel and Navi Mumbai — combining K.D. Construction's engineering strength with a genuinely customer-centric approach."
+  />
+
+  <!-- Story -->
+  <section class="container-page py-16 sm:py-20">
+    <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-7">
+        <Reveal client:visible>
+          <SectionHeading eyebrow="Our story" bird title="From 2016 to today" />
+        </Reveal>
+        <Reveal client:visible delay={0.05}>
+          <div class="mt-6 space-y-5 text-base leading-relaxed text-ink-600">
+            {story.map((para) => <p>{para}</p>)}
+          </div>
+        </Reveal>
+      </div>
+      <div class="lg:col-span-5">
+        <Reveal client:visible delay={0.1}>
+          <figure class="overflow-hidden rounded-card shadow-soft ring-1 ring-ink-900/5">
+            <img
+              src="/images/about/story.svg"
+              alt="A Nesting Tree residential development under the Karanjade sky"
+              class="aspect-[4/5] w-full object-cover"
+              loading="lazy"
+            />
+          </figure>
+        </Reveal>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vision & Mission -->
+  <section class="bg-sand-100 py-16 sm:py-20">
+    <div class="container-page grid gap-6 md:grid-cols-2">
+      <Reveal client:visible>
+        <article class="h-full rounded-card bg-cream-50 p-8 shadow-soft ring-1 ring-ink-900/5 sm:p-10">
+          <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-cream-50 text-ink-900 ring-1 ring-stone-200">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" /><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" />
+            </svg>
+          </span>
+          <h2 class="mt-5 font-heading text-2xl font-semibold text-ink-900">Vision</h2>
+          <p class="mt-3 leading-relaxed text-ink-600">
+            To be a preferred real estate developer by delivering quality construction,
+            clear-title properties, strategic locations, and timely possession, while
+            offering comprehensive housing solutions across affordable, mid-segment, and
+            premium residential categories. Nesting Tree strives to be a one-stop
+            destination for homebuyers seeking reliability, value, and comfort.
+          </p>
+        </article>
+      </Reveal>
+
+      <Reveal client:visible delay={0.1}>
+        <article class="h-full rounded-card bg-cream-50 p-8 shadow-soft ring-1 ring-ink-900/5 sm:p-10">
+          <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-cream-50 text-ink-900 ring-1 ring-stone-200">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 11l18-5-5 18-3.5-8L3 11z" />
+            </svg>
+          </span>
+          <h2 class="mt-5 font-heading text-2xl font-semibold text-ink-900">Mission</h2>
+          <p class="mt-3 leading-relaxed text-ink-600">
+            Guided by the belief of <span class="font-semibold text-pine-700">"Housing for All,"</span>
+            Nesting Tree develops thoughtfully planned residential projects that combine
+            affordability with premium amenities. The company is dedicated to enhancing
+            the homeownership experience by creating sustainable communities that cater to
+            the evolving lifestyle needs of modern families while ensuring accessibility
+            for buyers across all income segments.
+          </p>
+        </article>
+      </Reveal>
+    </div>
+  </section>
+
+  <!-- Founder -->
+  <section class="container-page py-16 sm:py-20">
+    <div class="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-4">
+        <Reveal client:visible>
+          <figure class="overflow-hidden rounded-card shadow-soft ring-1 ring-ink-900/5">
+            <img
+              src="/images/about/founder.svg"
+              alt="Portrait of Shiv Gindodia, Director, K.D. Construction"
+              class="aspect-[4/5] w-full object-cover"
+              loading="lazy"
+            />
+          </figure>
+        </Reveal>
+      </div>
+      <div class="lg:col-span-8">
+        <Reveal client:visible delay={0.05}>
+          <SectionHeading
+            eyebrow="Founder"
+            bird
+            title="Shiv Gindodia"
+            intro="Director, K.D. Construction"
+          />
+          <ul class="mt-8 space-y-4">
+            {
+              founderEducation.map((item) => (
+                <li class="flex items-start gap-3 rounded-card bg-sand-100 p-5">
+                  <svg class="mt-0.5 h-5 w-5 shrink-0 text-pine-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                  <span class="text-sm leading-relaxed text-ink-600">{item}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </Reveal>
+      </div>
+    </div>
+  </section>
+
+  <CTABand
+    title="Build your future with a developer you can trust"
+    text="Backed by K.D. Construction's engineering, rooted in transparency. Let's find your home."
+  />
+</BaseLayout>

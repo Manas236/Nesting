@@ -1,0 +1,60 @@
+---
+import BaseLayout from "../../components/BaseLayout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import CTABand from "../../components/CTABand.astro";
+import Reveal from "../../components/Reveal.tsx";
+import { getGroupedProjects } from "../../lib/projects";
+
+const { ongoing, completed } = await getGroupedProjects();
+---
+
+<BaseLayout
+  title="Projects"
+  description="Explore Nesting Tree's ongoing and completed residential projects in Karanjade, Panvel — Prithvi, Shikhar, Dhruva, Rudra and Shaurya."
+>
+  <PageHeader
+    eyebrow="Our projects"
+    title="Residential homes across Karanjade, Panvel"
+    intro="From homes taking shape today to delivered communities already settled in — every Nesting Tree project is built on clear title and quality construction."
+  />
+
+  <!-- Ongoing -->
+  <section class="container-page py-16 sm:py-20">
+    <Reveal client:visible>
+      <SectionHeading
+        eyebrow="Ongoing"
+        bird
+        title="Under construction"
+        intro="Homes you can still make your own."
+      />
+    </Reveal>
+    <Reveal client:visible delay={0.1}>
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {ongoing.map((entry) => <ProjectCard entry={entry} />)}
+      </div>
+    </Reveal>
+  </section>
+
+  <!-- Completed -->
+  <section class="bg-sand-100 py-16 sm:py-20">
+    <div class="container-page">
+      <Reveal client:visible>
+        <SectionHeading
+          eyebrow="Completed"
+          bird
+          title="Delivered & handed over"
+          intro="Fully sold communities with society formation done — the track record behind every new home."
+        />
+      </Reveal>
+      <Reveal client:visible delay={0.1}>
+        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {completed.map((entry) => <ProjectCard entry={entry} />)}
+        </div>
+      </Reveal>
+    </div>
+  </section>
+
+  <CTABand />
+</BaseLayout>
