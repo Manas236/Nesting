@@ -3,11 +3,17 @@
   "status": "completed",
   "tagline": "Completed & delivered",
   "location": "Sector R3, Plot no. 104, Karanjade, Panvel, Vadghar, Maharashtra 410206",
+  "structure": "24 residential + 6 commercial units",
+  "storeys": "G+4 storey (R+C structure)",
+  "flatsPerFloor": "6 flats per floor",
+  "reraNo": "P52000033930",
   "soldOut": true,
   "societyFormed": true,
   "heroImage": "/images/projects/Dhruva-Elevation_image.jpg",
   "gallery": [
-    "/images/projects/Dhruva-Elevation_image.jpg"
+    "/images/projects/Dhruva-Elevation_image.jpg",
+    "/images/projects/dhruva/plan-ground.jpg",
+    "/images/projects/dhruva/plan-fourth.jpg"
   ],
   "order": 3
 }

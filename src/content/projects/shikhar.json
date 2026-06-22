@@ -11,7 +11,10 @@
   "societyFormed": false,
   "heroImage": "/images/projects/ShikharElevationFinal.jpeg",
   "gallery": [
-    "/images/projects/ShikharElevationFinal.jpeg"
+    "/images/projects/ShikharElevationFinal.jpeg",
+    "/images/projects/shikhar/plan-1bhk.jpg",
+    "/images/projects/shikhar/plan-1rk.jpg",
+    "/images/projects/shikhar/plan-1bhk-terrace.jpg"
   ],
   "order": 2
 }

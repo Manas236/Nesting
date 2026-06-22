@@ -1,0 +1,580 @@
+---
+// Bespoke detail page for Shikhar — Nesting Tree's flagship G+10 tower. The
+// content here is lifted from the official Shikhar brochure
+// (public/Shikhar Brochure .pdf); identity facts (name, status, RERA,
+// location, hero image) still come from src/content/projects/shikhar.json so
+// there's a single source of truth, while the rich marketing sections live
+// here. Floor-plan renders were extracted from the brochure into
+// /images/projects/shikhar/. Because this static route covers /projects/shikhar,
+// the dynamic [slug].astro route skips the "shikhar" entry.
+import BaseLayout from "../../components/BaseLayout.astro";
+import StatusPill from "../../components/StatusPill.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import EnquiryForm from "../../components/EnquiryForm.tsx";
+import Reveal from "../../components/Reveal.tsx";
+import { getProjects, shortName } from "../../lib/projects";
+
+const projects = await getProjects();
+const entry = projects.find((e) => e.id === "shikhar");
+if (!entry) throw new Error("Shikhar project entry not found in content collection");
+const p = entry.data;
+const name = shortName(p.name); // "Shikhar"
+
+const projectOptions = projects.map((e) => ({
+  value: e.id,
+  label: shortName(e.data.name),
+}));
+
+const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.location)}`;
+
+// Headline figures from the brochure cover.
+const stats = [
+  { value: "G+10", label: "Floors" },
+  { value: "66", label: "Total units" },
+  { value: "3", label: "Elevators" },
+  { value: "20+", label: "Years' experience" },
+];
+
+// Unit mix from the project-overview page.
+const unitMix = [
+  { count: "37", label: "1BHK apartments" },
+  { count: "18", label: "1RK apartments" },
+  { count: "3", label: "1BHK + Terrace" },
+  { count: "8", label: "Commercial shops" },
+];
+
+const facts = [
+  { label: "Status", value: p.tagline },
+  { label: "Structure", value: p.storeys },
+  { label: "Configuration", value: p.structure },
+  { label: "MahaRERA No.", value: p.reraNo },
+].filter((f) => Boolean(f.value));
+
+// Top-line feature checklist (project-overview page).
+const highlights = [
+  "Branded residences",
+  "3 fast-speed auto elevators",
+  "1 stretcher elevator",
+  "Large decks in select apartments",
+  "Rooftop party amenities",
+  "Ample parking",
+  "Gymnasium",
+  "Multi-purpose common room",
+  "UPVC windows",
+  "Branded bathroom fittings",
+  "Branded vitrified tiles",
+  "Water-proofing guarantee",
+];
+
+// Unit types — each with a floor-plan render extracted from the brochure.
+const unitTypes = [
+  {
+    type: "1BHK",
+    count: "37",
+    series: "Series 1 · Modern apartment",
+    image: "/images/projects/shikhar/plan-1bhk.jpg",
+    blurb:
+      "A separate bedroom for privacy, a dual-toilet layout and abundant natural light — the most popular choice at Shikhar.",
+    points: [
+      "Large 1BHK layout",
+      "Balcony in each unit",
+      "Branded bathroom fittings",
+      "Vitrified tile flooring",
+      "Most popular choice",
+    ],
+    rooms: [
+      { room: "Bedroom", size: "2.70 × 3.10 m" },
+      { room: "Kitchen", size: "1.95 × 2.10 m" },
+      { room: "Balcony", size: "30 sq ft" },
+      { room: "Toilet 1", size: "1.20 × 1.20 m" },
+      { room: "Toilet 2", size: "2.10 × 1.20 m" },
+    ],
+  },
+  {
+    type: "1RK",
+    count: "18",
+    series: "Series 6 · Studio apartment",
+    image: "/images/projects/shikhar/plan-1rk.jpg",
+    blurb:
+      "Compact luxury living with a space-saving design, dedicated functional zones, integrated storage and abundant natural light.",
+    points: [
+      "Spacious 1RK apartments",
+      "Balconies in all units",
+      "Branded fittings & tiles",
+      "UPVC windows",
+      "Ideal for young professionals",
+    ],
+    rooms: [
+      { room: "Living", size: "2.70 × 3.15 m" },
+      { room: "Kitchen", size: "1.75 × 3.15 m" },
+      { room: "Toilet", size: "2.2 × 1.2 m" },
+      { room: "Passageway", size: "1.2 × 2.6 m" },
+    ],
+  },
+  {
+    type: "1BHK + Terrace",
+    count: "3",
+    series: "Series 3 · Unique terrace apartment",
+    image: "/images/projects/shikhar/plan-1bhk-terrace.jpg",
+    blurb:
+      "Exclusive homes wrapped by a large private terrace, with high-end luxury finishes and a separate bedroom. Limited availability.",
+    points: [
+      "Exclusive terrace access",
+      "Premium branded interiors",
+      "Large private outdoor space",
+      "Limited availability",
+      "Ideal for families",
+    ],
+    rooms: [
+      { room: "Wrapping terrace", size: "355.66 sq ft" },
+      { room: "Living", size: "2.78 × 3.10 ft" },
+      { room: "Kitchen", size: "1.85 × 2.15 ft" },
+      { room: "Bedroom", size: "2.65 × 3.15 ft" },
+      { room: "Balcony", size: "2.80 × 1.00 ft" },
+    ],
+  },
+];
+
+// Amenities, grouped as on the brochure's amenities page.
+const amenityGroups = [
+  {
+    category: "Building",
+    items: [
+      "G+10 storeys — tallest in the neighbourhood",
+      "3 high-speed automatic elevators",
+      "1 stretcher elevator included",
+      "Spacious lobby & common areas",
+      "Ample parking for 2W & 4W",
+      "No tri-party agreement — buy directly from the plot owner",
+    ],
+  },
+  {
+    category: "Lifestyle",
+    items: [
+      "Fully equipped gymnasium",
+      "Multi-purpose common room",
+      "Rooftop amenities for gatherings",
+      "Large decks in select apartments",
+      "Premium lobby area",
+    ],
+  },
+  {
+    category: "Interiors",
+    items: [
+      "Branded vitrified tile flooring",
+      "Branded fittings in all bathrooms",
+      "UPVC windows — sound-proof living",
+      "External grills provided",
+      "All electric fittings included",
+      "Water-proofing guarantee",
+    ],
+  },
+];
+
+// Safety & emergency systems.
+const emergencySystems = [
+  "Proven fire-fighting system",
+  "Sprinkler system in common areas",
+  "Public alarm warning system",
+  "CCTV cameras for access control",
+];
+const safetyCards = [
+  { title: "Refuge areas", body: "Dedicated safe zones for evacuation on every floor." },
+  { title: "Fire-retardant doors", body: "Fire-rated doors in all lobby and stairwell areas." },
+  { title: "Extra fire staircase", body: "Additional emergency staircase for faster evacuation." },
+  { title: "CCTV surveillance", body: "24/7 camera coverage across common areas & entry points." },
+];
+
+// Why buy from Nesting Tree.
+const advantages = [
+  { title: "Direct from plot-owner", body: "No joint venture, no third party. You deal directly with the landowner." },
+  { title: "No tri-party agreement", body: "Full transparency — what you see is what you get." },
+  { title: "Before-time completion", body: "All 3 previous projects delivered ahead of deadline." },
+  { title: "Proven track record", body: "Rudra, Dhruva & Shaurya — fully sold out, all end-user buyers." },
+  { title: "Extremely strong paperwork", body: "MahaRERA registered. Clean title. Watertight documentation." },
+  { title: "Branded residences", body: "Branded fittings, tiles and premium finishing throughout." },
+];
+
+// Sales contact from the brochure's closing page.
+const sales = { name: "Vipin", phone: "95940 79317", href: "tel:+919594079317" };
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ApartmentComplex",
+  name: p.name,
+  url: new URL(`/projects/${entry.id}`, Astro.site).href,
+  numberOfAccommodationUnits: 66,
+  ...(p.reraNo
+    ? { identifier: { "@type": "PropertyValue", name: "MahaRERA", value: p.reraNo } }
+    : {}),
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: p.location,
+    addressRegion: "Maharashtra",
+    addressCountry: "IN",
+  },
+};
+---
+
+<BaseLayout
+  title={p.name}
+  description={`Shikhar by Nesting Tree — a landmark G+10 residential tower in Karanjade, Navi Mumbai. 1RK, 1BHK and 1BHK-with-terrace homes plus commercial shops. MahaRERA ${p.reraNo}.`}
+  ogImage={p.heroImage}
+>
+  <script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+
+  <!-- Hero -->
+  <section class="container-page pt-6 sm:pt-8">
+    <div class="relative overflow-hidden rounded-card shadow-soft">
+      <img
+        src={p.heroImage}
+        alt={`${p.name} — ${p.location}`}
+        class="absolute inset-0 h-full w-full object-cover"
+        fetchpriority="high"
+      />
+      <div
+        class="absolute inset-0 bg-gradient-to-t from-ink-900/95 via-ink-900/70 to-ink-900/20"
+        aria-hidden="true"
+      >
+      </div>
+      <div class="relative flex min-h-[24rem] flex-col justify-end p-6 text-cream-50 sm:min-h-[30rem] sm:p-12">
+        <nav aria-label="Breadcrumb" class="mb-4 text-sm text-cream-50/80">
+          <a href="/projects" class="transition-colors hover:text-cream-50">Projects</a>
+          <span aria-hidden="true"> / </span>
+          <span class="text-cream-50">{name}</span>
+        </nav>
+        <div class="flex flex-wrap items-center gap-3">
+          <StatusPill status={p.status} />
+          <span class="rounded-pill bg-cream-50/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-cream-50 ring-1 ring-cream-50/30 backdrop-blur-sm">
+            MahaRERA {p.reraNo}
+          </span>
+        </div>
+        <h1 class="mt-4 font-heading text-4xl font-semibold text-cream-50 sm:text-6xl [text-shadow:0_2px_16px_rgb(0_0_0/0.6)]">
+          {name}
+        </h1>
+        <p class="mt-2 text-lg font-medium text-cream-50/95 sm:text-xl">
+          A landmark residential tower — the tallest building in the neighbourhood.
+        </p>
+        <p class="mt-3 flex items-start gap-2 text-cream-50/90">
+          <svg class="mt-1 h-4 w-4 shrink-0 text-brass-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z" />
+            <circle cx="12" cy="10" r="2.5" />
+          </svg>
+          <span>{p.location}</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Headline stats -->
+  <section class="container-page pt-8 sm:pt-10">
+    <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-card bg-bark-800 text-cream-50 shadow-soft sm:grid-cols-4">
+      {
+        stats.map((s) => (
+          <div class="bg-bark-800 p-6 text-center sm:p-8">
+            <dt class="font-heading text-3xl font-semibold sm:text-4xl">{s.value}</dt>
+            <dd class="mt-1 text-xs font-medium uppercase tracking-wide text-cream-50/70">
+              {s.label}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <!-- About / overview -->
+  <section class="container-page py-14 sm:py-16">
+    <div class="grid gap-12 lg:grid-cols-3">
+      <div class="lg:col-span-2">
+        <Reveal client:visible>
+          <SectionHeading
+            eyebrow="Project overview"
+            bird
+            title="A landmark residential tower"
+            intro="Tallest building in the neighbourhood · corner plot · G+10 storeys, with 66 homes and shops thoughtfully laid out across the tower."
+          />
+        </Reveal>
+
+        <dl class="mt-8 grid gap-px overflow-hidden rounded-card bg-ink-900/10 ring-1 ring-ink-900/5 sm:grid-cols-2">
+          {
+            facts.map((f) => (
+              <div class="bg-cream-50 p-5">
+                <dt class="text-xs font-semibold uppercase tracking-wide text-ink-600">{f.label}</dt>
+                <dd class="mt-1.5 font-medium text-ink-900">{f.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+
+        <!-- Unit mix -->
+        <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {
+            unitMix.map((u) => (
+              <div class="rounded-card bg-sand-100 p-4 text-center ring-1 ring-stone-200">
+                <p class="font-heading text-2xl font-semibold text-ink-900">{u.count}</p>
+                <p class="mt-1 text-xs font-medium text-ink-600">{u.label}</p>
+              </div>
+            ))
+          }
+        </div>
+
+        <!-- Highlights checklist -->
+        <ul class="mt-8 grid gap-x-6 gap-y-3 sm:grid-cols-2">
+          {
+            highlights.map((h) => (
+              <li class="flex items-start gap-2.5 text-sm text-ink-900">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-pine-700" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.1 14.3-4-4 1.4-1.4 2.6 2.6 5.4-5.4 1.4 1.4-6.8 6.8Z" />
+                </svg>
+                <span>{h}</span>
+              </li>
+            ))
+          }
+        </ul>
+
+        <!-- Location / connectivity -->
+        <div class="mt-10 rounded-card bg-sand-100 p-6 ring-1 ring-stone-200 sm:p-8">
+          <h3 class="flex items-center gap-2 font-heading text-xl font-semibold text-ink-900">
+            <svg class="h-5 w-5 text-ink-900" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" />
+            </svg>
+            Location &amp; connectivity
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-ink-600">
+            Shikhar sits on a corner plot in Karanjade, Pushpak — a fast-growing
+            residential pocket of Navi Mumbai with strong road connectivity across
+            the Mumbai–Pune corridor and the wider Panvel area.
+          </p>
+          <p class="mt-2 text-sm text-ink-600">{p.location}</p>
+          <a
+            href={mapsHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-pine-700 transition-colors hover:text-ink-900"
+          >
+            View on Google Maps
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M7 17 17 7M9 7h8v8" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick enquiry rail -->
+      <aside class="lg:col-span-1">
+        <div class="rounded-card bg-bark-800 p-6 text-cream-50 shadow-soft lg:sticky lg:top-24">
+          <h2 class="font-heading text-xl font-semibold text-cream-50">Ready to book?</h2>
+          <p class="mt-2 text-sm text-cream-50/85">
+            Corner plot · G+10 floors. Speak to our sales team for availability and
+            pricing.
+          </p>
+          <div class="mt-5 rounded-xl bg-cream-50/10 p-4 ring-1 ring-cream-50/15">
+            <p class="text-xs font-medium uppercase tracking-wide text-cream-50/60">
+              Sales contact
+            </p>
+            <p class="mt-1 font-heading text-lg font-semibold">{sales.name}</p>
+            <a href={sales.href} class="mt-0.5 inline-block font-medium text-brass-500 transition-colors hover:text-cream-50">
+              {sales.phone}
+            </a>
+          </div>
+          <a
+            href={`/contact?project=${entry.id}`}
+            class="mt-5 inline-flex w-full items-center justify-center rounded-pill bg-cream-50 px-5 py-3 text-sm font-semibold text-ink-900 transition-colors hover:bg-sand-100"
+          >
+            Enquire about {name}
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Unit types -->
+  <section class="bg-sand-100 py-14 sm:py-16">
+    <div class="container-page">
+      <Reveal client:visible>
+        <SectionHeading
+          eyebrow="Unit mix & apartment types"
+          bird
+          title="Find a home that's right for you"
+          intro="From compact studios to terrace homes — every unit comes with branded fittings, UPVC windows and balconies."
+        />
+      </Reveal>
+
+      <div class="mt-10 flex flex-col gap-6">
+        {
+          unitTypes.map((u, i) => (
+            <Reveal client:visible delay={0.05 * i}>
+              <article class="grid gap-6 overflow-hidden rounded-card bg-cream-50 p-5 shadow-soft ring-1 ring-ink-900/5 lg:grid-cols-2 lg:items-center lg:p-6">
+                <div class:list={["flex items-center justify-center rounded-xl bg-white p-3 ring-1 ring-stone-200", i % 2 === 1 && "lg:order-2"]}>
+                  <img
+                    src={u.image}
+                    alt={`${u.type} floor plan at Shikhar — ${u.series}`}
+                    loading="lazy"
+                    decoding="async"
+                    class="mx-auto max-h-[24rem] w-full rounded-lg object-contain"
+                  />
+                </div>
+                <div class="flex flex-col">
+                  <div class="flex items-baseline justify-between gap-3">
+                    <h3 class="font-heading text-2xl font-semibold text-ink-900">{u.type}</h3>
+                    <span class="rounded-pill bg-pine-700/10 px-3 py-1 text-sm font-semibold text-pine-700">
+                      {u.count} units
+                    </span>
+                  </div>
+                  <p class="mt-1 text-xs font-medium uppercase tracking-wide text-brass-500">
+                    {u.series}
+                  </p>
+                  <p class="mt-3 text-sm leading-relaxed text-ink-600">{u.blurb}</p>
+
+                  <ul class="mt-4 grid gap-2 sm:grid-cols-2">
+                    {u.points.map((pt) => (
+                      <li class="flex items-start gap-2 text-sm text-ink-900">
+                        <svg class="mt-0.5 h-4 w-4 shrink-0 text-pine-700" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                          <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.1 14.3-4-4 1.4-1.4 2.6 2.6 5.4-5.4 1.4 1.4-6.8 6.8Z" />
+                        </svg>
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <dl class="mt-5 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-stone-200 pt-4 text-sm sm:grid-cols-3">
+                    {u.rooms.map((r) => (
+                      <div>
+                        <dt class="text-xs font-medium uppercase tracking-wide text-ink-600">{r.room}</dt>
+                        <dd class="font-medium text-ink-900">{r.size}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              </article>
+            </Reveal>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Amenities -->
+  <section class="container-page py-14 sm:py-16">
+    <Reveal client:visible>
+      <SectionHeading
+        eyebrow="Amenities & features"
+        bird
+        title="Premium living, fully equipped"
+        intro="Everything from the structure to the finishes is specified for comfort, safety and long-term value."
+      />
+    </Reveal>
+
+    <div class="mt-10 grid gap-6 lg:grid-cols-3">
+      {
+        amenityGroups.map((g) => (
+          <div class="rounded-card bg-cream-50 p-6 shadow-soft ring-1 ring-ink-900/5">
+            <h3 class="font-heading text-lg font-semibold text-ink-900">{g.category}</h3>
+            <ul class="mt-4 grid gap-3">
+              {g.items.map((item) => (
+                <li class="flex items-start gap-2.5 text-sm text-ink-600">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-pine-700" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.1 14.3-4-4 1.4-1.4 2.6 2.6 5.4-5.4 1.4 1.4-6.8 6.8Z" />
+                  </svg>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Safety & emergency systems -->
+  <section class="bg-bark-900 py-14 text-cream-50 sm:py-16">
+    <div class="container-page">
+      <div class="grid gap-10 lg:grid-cols-2">
+        <div>
+          <p class="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-cream-50/70">
+            <span class="h-px w-6 bg-lime-500" aria-hidden="true"></span>
+            Safety &amp; emergency systems
+          </p>
+          <h2 class="mt-3 font-heading text-3xl font-semibold text-cream-50 sm:text-4xl">
+            Your safety is non-negotiable
+          </h2>
+          <p class="mt-4 max-w-xl text-cream-50/80">
+            Shikhar is built with a comprehensive emergency and safety
+            infrastructure — a standard rarely found in buildings of this scale.
+          </p>
+
+          <div class="mt-6 rounded-card bg-cream-50/5 p-6 ring-1 ring-cream-50/10">
+            <h3 class="font-heading text-lg font-semibold text-cream-50">4 emergency systems</h3>
+            <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+              {
+                emergencySystems.map((s) => (
+                  <li class="flex items-start gap-2.5 text-sm text-cream-50/90">
+                    <svg class="mt-0.5 h-4 w-4 shrink-0 text-lime-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.1 14.3-4-4 1.4-1.4 2.6 2.6 5.4-5.4 1.4 1.4-6.8 6.8Z" />
+                    </svg>
+                    <span>{s}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          {
+            safetyCards.map((c) => (
+              <div class="rounded-card bg-cream-50/5 p-5 ring-1 ring-cream-50/10">
+                <h3 class="font-heading text-base font-semibold text-cream-50">{c.title}</h3>
+                <p class="mt-2 text-sm text-cream-50/75">{c.body}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Nesting Tree advantage -->
+  <section class="container-page py-14 sm:py-16">
+    <Reveal client:visible>
+      <SectionHeading
+        eyebrow="Why buy from Nesting Tree"
+        bird
+        title="The Nesting Tree advantage"
+        intro="20 years of building trust — three projects, fully sold out, every one delivered before time."
+      />
+    </Reveal>
+
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        advantages.map((a) => (
+          <div class="rounded-card bg-sand-100 p-6 ring-1 ring-stone-200">
+            <h3 class="font-heading text-lg font-semibold text-ink-900">{a.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-600">{a.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Enquiry form -->
+  <section class="bg-sand-100 py-16 sm:py-20">
+    <div class="container-page">
+      <div class="mx-auto max-w-2xl">
+        <Reveal client:visible>
+          <SectionHeading
+            align="center"
+            class="mx-auto text-center"
+            eyebrow="Enquire"
+            bird
+            title="Ask about Shikhar"
+            intro="Share your details and our team will get back to you with availability and pricing. Or call Vipin on 95940 79317."
+          />
+        </Reveal>
+        <div class="mt-10 rounded-card bg-cream-50 p-6 shadow-soft ring-1 ring-ink-900/5 sm:p-8">
+          <EnquiryForm client:visible projects={projectOptions} defaultProject={entry.id} />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -9,10 +9,15 @@ import { getProjects, shortName } from "../../lib/projects";
 
 export async function getStaticPaths() {
   const projects = await getProjects();
-  return projects.map((entry) => ({
-    params: { slug: entry.id },
-    props: { entry, projects },
-  }));
+  return projects
+    // Shikhar and Dhruva have bespoke, brochure-rich pages at
+    // /projects/shikhar.astro and /projects/dhruva.astro. Skip them here so the
+    // static routes and this dynamic route don't collide.
+    .filter((entry) => !["shikhar", "dhruva"].includes(entry.id))
+    .map((entry) => ({
+      params: { slug: entry.id },
+      props: { entry, projects },
+    }));
 }
 
 const { entry, projects } = Astro.props;
@@ -98,7 +103,7 @@ const jsonLd = {
             )
           }
         </div>
-        <h1 class="mt-4 font-heading text-4xl font-semibold sm:text-5xl [text-shadow:0_2px_16px_rgb(0_0_0/0.6)]">{p.name}</h1>
+        <h1 class="mt-4 font-heading text-4xl font-semibold text-cream-50 sm:text-5xl [text-shadow:0_2px_16px_rgb(0_0_0/0.6)]">{p.name}</h1>
         <p class="mt-3 flex items-start gap-2 text-cream-50/90">
           <svg class="mt-1 h-4 w-4 shrink-0 text-brass-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z" />
@@ -161,7 +166,7 @@ const jsonLd = {
       <!-- Quick enquiry rail -->
       <aside class="lg:col-span-1">
         <div class="rounded-card bg-bark-800 p-6 text-cream-50 shadow-soft">
-          <h2 class="font-heading text-xl font-semibold">Interested in {name}?</h2>
+          <h2 class="font-heading text-xl font-semibold text-cream-50">Interested in {name}?</h2>
           <p class="mt-2 text-sm text-cream-50/85">
             Send an enquiry and our team will share availability and details.
           </p>

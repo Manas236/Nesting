@@ -1,0 +1,530 @@
+---
+// Bespoke detail page for Dhruva — a completed, sold-out G+4 R+C building in
+// Sector R3, Karanjade (Pushpak). Content is lifted from the official Dhruva
+// brochure (public/DHRUVA NT PPT.pdf); identity facts (name, status, RERA,
+// location, hero image, soldOut) still come from
+// src/content/projects/dhruva.json so there's a single source of truth, while
+// the rich marketing sections live here. Ground- and fourth-floor plans were
+// extracted from the brochure into /images/projects/dhruva/. Because this
+// static route covers /projects/dhruva, the dynamic [slug].astro route skips
+// the "dhruva" entry. Tone is "delivered", not "open for booking".
+import BaseLayout from "../../components/BaseLayout.astro";
+import StatusPill from "../../components/StatusPill.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import EnquiryForm from "../../components/EnquiryForm.tsx";
+import Reveal from "../../components/Reveal.tsx";
+import { getProjects, shortName } from "../../lib/projects";
+
+const projects = await getProjects();
+const entry = projects.find((e) => e.id === "dhruva");
+if (!entry) throw new Error("Dhruva project entry not found in content collection");
+const p = entry.data;
+const name = shortName(p.name); // "Dhruva"
+
+const projectOptions = projects.map((e) => ({
+  value: e.id,
+  label: shortName(e.data.name),
+}));
+
+const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.location)}`;
+
+// Headline figures from the brochure.
+const stats = [
+  { value: "G+4", label: "Storeys (R+C)" },
+  { value: "24", label: "Homes" },
+  { value: "6", label: "Shops" },
+  { value: "2023", label: "Delivered" },
+];
+
+// Unit / space mix from the project-overview and floor-plan pages.
+const unitMix = [
+  { count: "24", label: "Residential homes" },
+  { count: "6", label: "Commercial shops" },
+  { count: "3+3", label: "1BHK + 1RK per floor" },
+  { count: "500", label: "Plot size (sq. m.)" },
+];
+
+const facts = [
+  { label: "Status", value: p.tagline },
+  { label: "Structure", value: p.storeys },
+  { label: "Configuration", value: p.structure },
+  { label: "MahaRERA No.", value: p.reraNo },
+].filter((f) => Boolean(f.value));
+
+// Top-line feature checklist (overview + amenities pages).
+const highlights = [
+  "Corner plot with road frontage on two sides",
+  "500 sq. m. plot — large, well-ventilated homes",
+  "8-person high-speed automatic elevator",
+  "Wide staircase & large entrance lobby",
+  "UPVC windows — sound-proof living",
+  "Rooftop community sit-out space",
+  "Stack parking",
+  "Premium lobby",
+  "Branded vitrified tiles",
+  "Branded WC & bathroom fittings",
+  "External & internal water-proofing",
+  "Multi-purpose room & fitness centre",
+];
+
+// Floor plans — each render extracted from the brochure, with callouts baked in.
+const floorPlans = [
+  {
+    floor: "Ground floor",
+    label: "Retail & common amenities",
+    image: "/images/projects/dhruva/plan-ground.jpg",
+    blurb:
+      "Six shops face two sides of the corner plot for a wide street frontage, with ample parking, a society office, a fitness centre and a multi-purpose room.",
+    points: [
+      "6 commercial shops",
+      "Ample stack parking",
+      "Multi-purpose room",
+      "Fitness centre",
+      "Society office & lobby",
+      "Ground-floor WC",
+    ],
+  },
+  {
+    floor: "Typical upper floor",
+    label: "Residential — 6 flats per floor",
+    image: "/images/projects/dhruva/plan-fourth.jpg",
+    blurb:
+      "Each upper floor carries three 1BHK and three 1RK apartments off a large entrance lobby, served by an 8-person automatic elevator and a wide staircase. Top-floor homes add private terraces.",
+    points: [
+      "3 × 1BHK per floor",
+      "3 × 1RK per floor",
+      "1BHK + terrace homes (top floor)",
+      "8-person automatic elevator",
+      "Wide staircase & large lobby",
+      "UPVC windows throughout",
+    ],
+  },
+];
+
+// Amenities, grouped as on the brochure's amenities page.
+const amenityGroups = [
+  {
+    category: "Building",
+    items: [
+      "G+4 R+C structure on a 500 sq. m. corner plot",
+      "High-speed automatic elevator (8-person)",
+      "Wide staircase & large entrance lobby",
+      "Stack parking",
+      "External & internal water-proofing",
+      "Multi-purpose room & fitness centre",
+    ],
+  },
+  {
+    category: "Lifestyle",
+    items: [
+      "Rooftop community sit-out space",
+      "Premium lobby",
+      "6 commercial shops at street level",
+      "Twin road frontage on a corner plot",
+    ],
+  },
+  {
+    category: "Interiors",
+    items: [
+      "Branded vitrified tiles",
+      "Branded fittings in WC & bathroom",
+      "UPVC windows — sound-proof living",
+      "External grills provided",
+      "Internal lights & fans provided",
+      "Internal lofts in the bathroom",
+    ],
+  },
+];
+
+// Why buy from Nesting Tree — completed-project framing.
+const advantages = [
+  { title: "Delivered & handed over", body: "Dhruva is complete — homes and shops handed over to end-user buyers." },
+  { title: "All flats sold", body: "Every residential unit and shop at Dhruva is fully sold out." },
+  { title: "Society formed", body: "A functioning residents' society manages the building day-to-day." },
+  { title: "MahaRERA registered", body: `Registered under MahaRERA ${p.reraNo} — clean title, watertight paperwork.` },
+  { title: "Branded residences", body: "Branded fittings, vitrified tiles and premium finishing throughout." },
+  { title: "Corner plot advantage", body: "Twin road frontage, wide ventilation and a prominent street presence." },
+];
+
+// Developer story from the brochure's "About the company" page.
+const developerNotes = [
+  "Nesting Tree, established in 2019, is a venture of Kailash Developers — in real estate since 2005.",
+  "Focused on Pushpak Nagar, with an emphasis on quality construction and a professional home-buying experience.",
+  "Completed & handed over Rudra, a G+4 R+C building at Sector R2, Karanjade.",
+  "Lush Meadows (16-storey, Kharghar) and Gopala (Vashi) are appreciated for quality, timely completion and amenities.",
+];
+
+// Sales / office contact from the brochure's closing page.
+const sales = { name: "Vipin", phone: "95940 79317", href: "tel:+919594079317" };
+const office = "1313, Realtech Park, Sector 30A, Vashi";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ApartmentComplex",
+  name: p.name,
+  url: new URL(`/projects/${entry.id}`, Astro.site).href,
+  numberOfAccommodationUnits: 24,
+  ...(p.reraNo
+    ? { identifier: { "@type": "PropertyValue", name: "MahaRERA", value: p.reraNo } }
+    : {}),
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: p.location,
+    addressRegion: "Maharashtra",
+    addressCountry: "IN",
+  },
+};
+---
+
+<BaseLayout
+  title={p.name}
+  description={`Dhruva by Nesting Tree — a completed, sold-out G+4 R+C building in Karanjade (Pushpak), Navi Mumbai. 24 homes and 6 shops on a corner plot. MahaRERA ${p.reraNo}.`}
+  ogImage={p.heroImage}
+>
+  <script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+
+  <!-- Hero -->
+  <section class="container-page pt-6 sm:pt-8">
+    <div class="relative overflow-hidden rounded-card shadow-soft">
+      <img
+        src={p.heroImage}
+        alt={`${p.name} — ${p.location}`}
+        class="absolute inset-0 h-full w-full object-cover"
+        fetchpriority="high"
+      />
+      <div
+        class="absolute inset-0 bg-gradient-to-t from-ink-900/95 via-ink-900/70 to-ink-900/20"
+        aria-hidden="true"
+      >
+      </div>
+      <div class="relative flex min-h-[24rem] flex-col justify-end p-6 text-cream-50 sm:min-h-[30rem] sm:p-12">
+        <nav aria-label="Breadcrumb" class="mb-4 text-sm text-cream-50/80">
+          <a href="/projects" class="transition-colors hover:text-cream-50">Projects</a>
+          <span aria-hidden="true"> / </span>
+          <span class="text-cream-50">{name}</span>
+        </nav>
+        <div class="flex flex-wrap items-center gap-3">
+          <StatusPill status={p.status} />
+          {
+            p.soldOut && (
+              <span class="rounded-pill bg-cream-50/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-cream-50 ring-1 ring-cream-50/30 backdrop-blur-sm">
+                All flats sold
+              </span>
+            )
+          }
+          {
+            p.societyFormed && (
+              <span class="rounded-pill bg-cream-50/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-cream-50 ring-1 ring-cream-50/30 backdrop-blur-sm">
+                Society formed
+              </span>
+            )
+          }
+          <span class="rounded-pill bg-cream-50/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-cream-50 ring-1 ring-cream-50/30 backdrop-blur-sm">
+            MahaRERA {p.reraNo}
+          </span>
+        </div>
+        <h1 class="mt-4 font-heading text-4xl font-semibold text-cream-50 sm:text-6xl [text-shadow:0_2px_16px_rgb(0_0_0/0.6)]">
+          {name}
+        </h1>
+        <p class="mt-2 text-lg font-medium text-cream-50/95 sm:text-xl">
+          A completed, sold-out corner-plot building — 24 homes and 6 shops, delivered and handed over.
+        </p>
+        <p class="mt-3 flex items-start gap-2 text-cream-50/90">
+          <svg class="mt-1 h-4 w-4 shrink-0 text-brass-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z" />
+            <circle cx="12" cy="10" r="2.5" />
+          </svg>
+          <span>{p.location}</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Headline stats -->
+  <section class="container-page pt-8 sm:pt-10">
+    <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-card bg-bark-800 text-cream-50 shadow-soft sm:grid-cols-4">
+      {
+        stats.map((s) => (
+          <div class="bg-bark-800 p-6 text-center sm:p-8">
+            <dt class="font-heading text-3xl font-semibold sm:text-4xl">{s.value}</dt>
+            <dd class="mt-1 text-xs font-medium uppercase tracking-wide text-cream-50/70">
+              {s.label}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <!-- About / overview -->
+  <section class="container-page py-14 sm:py-16">
+    <div class="grid gap-12 lg:grid-cols-3">
+      <div class="lg:col-span-2">
+        <Reveal client:visible>
+          <SectionHeading
+            eyebrow="Project overview"
+            bird
+            title="A delivered corner-plot landmark"
+            intro="A G+4 R+C structure of 24 residential and 6 commercial units, set on a 500 sq. m. corner plot with large road frontage on two sides for light, ventilation and street presence."
+          />
+        </Reveal>
+
+        <dl class="mt-8 grid gap-px overflow-hidden rounded-card bg-ink-900/10 ring-1 ring-ink-900/5 sm:grid-cols-2">
+          {
+            facts.map((f) => (
+              <div class="bg-cream-50 p-5">
+                <dt class="text-xs font-semibold uppercase tracking-wide text-ink-600">{f.label}</dt>
+                <dd class="mt-1.5 font-medium text-ink-900">{f.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+
+        <!-- Unit / space mix -->
+        <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {
+            unitMix.map((u) => (
+              <div class="rounded-card bg-sand-100 p-4 text-center ring-1 ring-stone-200">
+                <p class="font-heading text-2xl font-semibold text-ink-900">{u.count}</p>
+                <p class="mt-1 text-xs font-medium text-ink-600">{u.label}</p>
+              </div>
+            ))
+          }
+        </div>
+
+        <!-- Highlights checklist -->
+        <ul class="mt-8 grid gap-x-6 gap-y-3 sm:grid-cols-2">
+          {
+            highlights.map((h) => (
+              <li class="flex items-start gap-2.5 text-sm text-ink-900">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-pine-700" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.1 14.3-4-4 1.4-1.4 2.6 2.6 5.4-5.4 1.4 1.4-6.8 6.8Z" />
+                </svg>
+                <span>{h}</span>
+              </li>
+            ))
+          }
+        </ul>
+
+        <!-- Location / connectivity -->
+        <div class="mt-10 rounded-card bg-sand-100 p-6 ring-1 ring-stone-200 sm:p-8">
+          <h3 class="flex items-center gap-2 font-heading text-xl font-semibold text-ink-900">
+            <svg class="h-5 w-5 text-ink-900" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" />
+            </svg>
+            Location &amp; connectivity
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-ink-600">
+            Dhruva sits on a corner plot in Karanjade, Pushpak — a fast-growing
+            residential pocket of Navi Mumbai with strong road connectivity across
+            the Mumbai–Pune corridor and the wider Panvel area.
+          </p>
+          <p class="mt-2 text-sm text-ink-600">{p.location}</p>
+          <a
+            href={mapsHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-pine-700 transition-colors hover:text-ink-900"
+          >
+            View on Google Maps
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M7 17 17 7M9 7h8v8" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Status / enquiry rail -->
+      <aside class="lg:col-span-1">
+        <div class="rounded-card bg-bark-800 p-6 text-cream-50 shadow-soft lg:sticky lg:top-24">
+          <h2 class="font-heading text-xl font-semibold text-cream-50">Completed &amp; sold out</h2>
+          <p class="mt-2 text-sm text-cream-50/85">
+            Every home and shop at Dhruva is sold and handed over, with the
+            residents' society now formed. For resale enquiries or to ask about
+            other Nesting Tree projects, get in touch.
+          </p>
+          <div class="mt-5 rounded-xl bg-cream-50/10 p-4 ring-1 ring-cream-50/15">
+            <p class="text-xs font-medium uppercase tracking-wide text-cream-50/60">
+              Sales contact
+            </p>
+            <p class="mt-1 font-heading text-lg font-semibold">{sales.name}</p>
+            <a href={sales.href} class="mt-0.5 inline-block font-medium text-brass-500 transition-colors hover:text-cream-50">
+              {sales.phone}
+            </a>
+            <p class="mt-3 text-xs text-cream-50/60">Office: {office}</p>
+          </div>
+          <a
+            href={`/contact?project=${entry.id}`}
+            class="mt-5 inline-flex w-full items-center justify-center rounded-pill bg-cream-50 px-5 py-3 text-sm font-semibold text-ink-900 transition-colors hover:bg-sand-100"
+          >
+            Enquire about {name}
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Floor plans -->
+  <section class="bg-sand-100 py-14 sm:py-16">
+    <div class="container-page">
+      <Reveal client:visible>
+        <SectionHeading
+          eyebrow="Floor plans"
+          bird
+          title="How Dhruva is laid out"
+          intro="Retail and common amenities on the ground floor; six homes per upper floor, with terrace apartments on top."
+        />
+      </Reveal>
+
+      <div class="mt-10 flex flex-col gap-6">
+        {
+          floorPlans.map((f, i) => (
+            <Reveal client:visible delay={0.05 * i}>
+              <article class="grid gap-6 overflow-hidden rounded-card bg-cream-50 p-5 shadow-soft ring-1 ring-ink-900/5 lg:grid-cols-2 lg:items-center lg:p-6">
+                <div class:list={["flex items-center justify-center rounded-xl bg-white p-3 ring-1 ring-stone-200", i % 2 === 1 && "lg:order-2"]}>
+                  <img
+                    src={f.image}
+                    alt={`${f.floor} plan at Dhruva — ${f.label}`}
+                    loading="lazy"
+                    decoding="async"
+                    class="mx-auto max-h-[28rem] w-full rounded-lg object-contain"
+                  />
+                </div>
+                <div class="flex flex-col">
+                  <div class="flex items-baseline justify-between gap-3">
+                    <h3 class="font-heading text-2xl font-semibold text-ink-900">{f.floor}</h3>
+                  </div>
+                  <p class="mt-1 text-xs font-medium uppercase tracking-wide text-brass-500">
+                    {f.label}
+                  </p>
+                  <p class="mt-3 text-sm leading-relaxed text-ink-600">{f.blurb}</p>
+
+                  <ul class="mt-4 grid gap-2 sm:grid-cols-2">
+                    {f.points.map((pt) => (
+                      <li class="flex items-start gap-2 text-sm text-ink-900">
+                        <svg class="mt-0.5 h-4 w-4 shrink-0 text-pine-700" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                          <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.1 14.3-4-4 1.4-1.4 2.6 2.6 5.4-5.4 1.4 1.4-6.8 6.8Z" />
+                        </svg>
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            </Reveal>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Amenities -->
+  <section class="container-page py-14 sm:py-16">
+    <Reveal client:visible>
+      <SectionHeading
+        eyebrow="Amenities & features"
+        bird
+        title="Specified for comfort and longevity"
+        intro="From the structure to the finishes, Dhruva was built for everyday comfort, durability and long-term value."
+      />
+    </Reveal>
+
+    <div class="mt-10 grid gap-6 lg:grid-cols-3">
+      {
+        amenityGroups.map((g) => (
+          <div class="rounded-card bg-cream-50 p-6 shadow-soft ring-1 ring-ink-900/5">
+            <h3 class="font-heading text-lg font-semibold text-ink-900">{g.category}</h3>
+            <ul class="mt-4 grid gap-3">
+              {g.items.map((item) => (
+                <li class="flex items-start gap-2.5 text-sm text-ink-600">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-pine-700" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.1 14.3-4-4 1.4-1.4 2.6 2.6 5.4-5.4 1.4 1.4-6.8 6.8Z" />
+                  </svg>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- About the developer -->
+  <section class="bg-bark-900 py-14 text-cream-50 sm:py-16">
+    <div class="container-page">
+      <div class="grid gap-10 lg:grid-cols-2">
+        <div>
+          <p class="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-cream-50/70">
+            <span class="h-px w-6 bg-lime-500" aria-hidden="true"></span>
+            About the developer
+          </p>
+          <h2 class="mt-3 font-heading text-3xl font-semibold text-cream-50 sm:text-4xl">
+            Built by Nesting Tree
+          </h2>
+          <p class="mt-4 max-w-xl text-cream-50/80">
+            Dhruva is one of Nesting Tree's delivered projects in Pushpak Nagar —
+            backed by Kailash Developers' two decades in Navi Mumbai real estate.
+          </p>
+        </div>
+
+        <div class="grid gap-4">
+          {
+            developerNotes.map((note) => (
+              <div class="flex items-start gap-3 rounded-card bg-cream-50/5 p-5 ring-1 ring-cream-50/10">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-lime-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.1 14.3-4-4 1.4-1.4 2.6 2.6 5.4-5.4 1.4 1.4-6.8 6.8Z" />
+                </svg>
+                <p class="text-sm leading-relaxed text-cream-50/90">{note}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Nesting Tree advantage -->
+  <section class="container-page py-14 sm:py-16">
+    <Reveal client:visible>
+      <SectionHeading
+        eyebrow="Why Dhruva"
+        bird
+        title="A delivered, sold-out track record"
+        intro="Dhruva is complete, fully sold and society-formed — proof of Nesting Tree's commitment to quality and timely delivery."
+      />
+    </Reveal>
+
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        advantages.map((a) => (
+          <div class="rounded-card bg-sand-100 p-6 ring-1 ring-stone-200">
+            <h3 class="font-heading text-lg font-semibold text-ink-900">{a.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-600">{a.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Enquiry form -->
+  <section class="bg-sand-100 py-16 sm:py-20">
+    <div class="container-page">
+      <div class="mx-auto max-w-2xl">
+        <Reveal client:visible>
+          <SectionHeading
+            align="center"
+            class="mx-auto text-center"
+            eyebrow="Enquire"
+            bird
+            title="Ask about Dhruva"
+            intro="Dhruva is sold out — but our team is happy to help with resale enquiries or to walk you through other Nesting Tree projects. Or call Vipin on 95940 79317."
+          />
+        </Reveal>
+        <div class="mt-10 rounded-card bg-cream-50 p-6 shadow-soft ring-1 ring-ink-900/5 sm:p-8">
+          <EnquiryForm client:visible projects={projectOptions} defaultProject={entry.id} />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
